@@ -1,0 +1,18 @@
+Pocket Books Tools v2.4 - App fixes
+
+1. Books not opening / very slow loading:
+   The Android app now loads book data (Gutenberg, Archive.org, Wikisource, Gutendex,
+   translation) directly through Android instead of slow public CORS proxies.
+   Direct requests get 30 s; the old proxies are only a last fallback.
+2. Comics / category pages empty: same network fix (Archive.org search now loads).
+3. PDF downloads now go into the app (Library tab -> "Downloaded PDFs") instead of the
+   phone's Downloads folder, and open inside the app's PDF reader.
+   Text books saved with "Download to read offline" stay in the Library tab as before.
+4. English mode: remaining Hindi interface text (buttons, messages, notes and settings
+   pages) is shown in English. Common labels work offline; longer text is translated
+   once online and then remembered. Book titles and book text are not changed.
+   Exam study pages now open in the app's current language.
+
+Not verified from the chat: compile on GitHub Actions and testing on a real phone.
+
+5. New home-screen icon (v2.5): adaptive launcher icon (open book with bookmark on a purple gradient) that fits every phone shape, plus sharp PNG icons for older Android versions.
