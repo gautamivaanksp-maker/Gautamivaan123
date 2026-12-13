@@ -1,0 +1,8 @@
+Pocket Books Tools v3.4 (includes v2.6 - v3.3)
+
+The "Loading..." screen of a book now shows what is happening, e.g.
+  "Connecting to www.gutenberg.org (try 2 of 3)" or
+  "www.gutenberg.org said 'too many requests' (429). Waiting 3 seconds..."
+so a stuck book can be diagnosed from one screenshot. After 45 seconds the failure card appears.
+
+Not verified: Gradle build and a real phone.
