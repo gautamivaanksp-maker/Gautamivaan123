@@ -1,0 +1,16 @@
+Pocket Books Tools v2.7
+
+1. DELETE did nothing: Android silently cancelled every JavaScript confirm() box. Added real
+   Alert/Confirm/Prompt dialogs, so delete (PDF, notes, clear library) now works.
+2. Library: every saved book now has a trash button (PDFs already had one).
+3. Comics: the built-in comic list shows at once; online comics are added when they arrive.
+   Comic pages are now loaded as pictures through Archive.org's page-image service, so scanned
+   comics open inside the app. A Retry button appears if loading fails.
+4. In-app browser: every website link (NCERT, Wikisource, Archive, Open Library, "Open in app")
+   opens in a screen on top of the app with Back / Close buttons, never in another browser.
+5. NCERT / website PDFs are saved into the app Library (offline), the browser screen closes and
+   the Library opens. PDFs open in the app's own reader.
+(v2.6 changes are included: instant category lists, faster loading, PDF certificate fix.)
+
+Not verified: Gradle build and testing on a real phone. The web part was tested in a desktop
+browser with mocked servers (comics, delete, in-app links).

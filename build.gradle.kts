@@ -11,8 +11,8 @@ android {
         applicationId = "com.pocketbookstools.app"
         minSdk = 23
         targetSdk = 35
-        versionCode = 11
-        versionName = "2.5"
+        versionCode = 20
+        versionName = "3.4"
     }
 
     // FIX: Java aur Kotlin dono ko same JVM target (17) par set kiya

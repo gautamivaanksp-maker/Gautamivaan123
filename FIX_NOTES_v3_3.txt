@@ -1,0 +1,10 @@
+Pocket Books Tools v3.3 (includes v2.6 - v3.2)
+
+Cause found from the phone's network log: "HTTP 429" = a website said "too many requests".
+- Requests now go one at a time per website with a pause (Open Library 1.6 s, Gutenberg/Gutendex/Archive/Wikisource 0.9 s).
+- On HTTP 429/503 the app waits (Retry-After, else 3.5 s, 8 s, 12 s) and retries.
+- Catalogue pages load 2 at a time (was 4), cover search 1 at a time, starter-pack waits 1.5 s between books.
+- Network log lines now show the website name.
+- Cards in Settings and in the book failure screen are no longer squeezed into a narrow column.
+
+Not verified: Gradle build and a real phone.
