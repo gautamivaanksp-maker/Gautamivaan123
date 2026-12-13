@@ -1,13 +1,17 @@
-name: Build Pocket Books Tools APK
+name: Build Pocket Books Tools APK (v3.4)
 
 on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -18,20 +22,41 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Find Android project (folder ya ZIP)
+      - name: Configure Preinstalled Android SDK
+        shell: bash
+        run: |
+          SDK_PATH="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_PATH" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_PATH" >> "$GITHUB_ENV"
+          yes | "$SDK_PATH/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+
+      - name: Locate or Extract v3.4 Project
         shell: bash
         run: |
           set -e
-          DIR=$(find . -name settings.gradle.kts -not -path "./source/*" -not -path "*/build/*" | head -n 1 | xargs -r dirname)
-          if [ -z "$DIR" ]; then
-            ZIP=$(find . -maxdepth 3 -name "*.zip" | sort -r | head -n 1)
-            if [ -z "$ZIP" ]; then echo "Project ZIP ya folder nahi mila"; exit 1; fi
-            echo "Using ZIP: $ZIP"
-            rm -rf source && mkdir source
-            unzip -q "$ZIP" -d source
-            DIR=$(find source -name settings.gradle.kts -not -path "*/build/*" | head -n 1 | xargs -r dirname)
+          rm -rf source && mkdir source
+
+          ZIP_FILE=$(find . -maxdepth 3 \( -iname "*v3_4*.zip" -o -iname "*v3.4*.zip" -o -iname "*PocketBooksTools*.zip" \) \
+            -not -path "./source/*" -not -path "./.git/*" | sort -r | head -n 1)
+
+          if [ -n "$ZIP_FILE" ]; then
+            echo "Using ZIP: $ZIP_FILE"
+            unzip -q "$ZIP_FILE" -d source
+            SEARCH_ROOT="source"
+          else
+            echo "Direct repository folder check..."
+            SEARCH_ROOT="."
           fi
-          if [ -z "$DIR" ]; then echo "settings.gradle.kts nahi mili"; exit 1; fi
+
+          DIR=$(find "$SEARCH_ROOT" -type f \( -name "settings.gradle.kts" -o -name "settings.gradle" \) \
+            -not -path "*/build/*" -not -path "./.git/*" | head -n 1 | xargs -r dirname)
+
+          if [ -z "$DIR" ]; then
+            echo "ERROR: settings.gradle(.kts) nahi mili."
+            ls -la
+            exit 1
+          fi
+
           echo "Project folder: $DIR"
           echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
 
@@ -42,11 +67,18 @@ jobs:
 
       - name: Build Debug APK
         working-directory: ${{ env.PROJECT_DIR }}
-        run: gradle --no-daemon --stacktrace :app:assembleDebug
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew --no-daemon --stacktrace :app:assembleDebug
+          else
+            gradle --no-daemon --stacktrace :app:assembleDebug
+          fi
 
-      - name: Upload APK
+      - name: Upload v3.4 APK
         uses: actions/upload-artifact@v4
         with:
-          name: PocketBooksTools-APK
+          name: PocketBooksTools-v3_4-APK
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
